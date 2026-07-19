@@ -9,146 +9,130 @@ class ProfileApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        backgroundColor: Colors.yellow[100],
-        appBar: AppBar(
-          title: const Text('My Profile'),
-          backgroundColor: Colors.yellow[300],
-          foregroundColor: Colors.black87,
-          elevation: 0,
-        ),
-        body: const Center(
-  child: Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      ProfileCard(),
-      SizedBox(height: 16),
-      StatsRow(),
-      SizedBox(height: 16),
-      SizedBox(
-        width: 320,
-        child: Card(
-          child: Padding(
-            padding: EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'About Me',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                ),
-                SizedBox(height: 8),
-                Text(
-                  'I am a BSSE student learning about web-based and mobile app development.',
-                  style: TextStyle(fontSize: 14),
-                ),
-                SizedBox(height: 8),
-                Text(
-                  'More than that, art is what completes me as a person. Creativity and resourcefulness are my strengths.',
-                  style: TextStyle(fontSize: 14),
-                ),
-],
+        backgroundColor: const Color(0xFFE8D48A), 
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              child: FinalProfileScreen(),
             ),
           ),
         ),
-      ),
-    ],
-  ),
-),
       ),
     );
   }
 }
 
-class ProfileCard extends StatelessWidget {
-  const ProfileCard({super.key});
+class FinalProfileScreen extends StatelessWidget {
+  const FinalProfileScreen({super.key});
+
+  static const Color theme = Color(0xFFE8D48A);
+  static const double avatarRadius = 45;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 6,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+    return SizedBox(
+      width: 320,
       child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
+        padding: EdgeInsets.only(top: avatarRadius, bottom: 24),
+        child: Stack(
+          clipBehavior: Clip.none,
           children: [
-            const CircleAvatar(
-              radius: 30,
-              child: Icon(Icons.person, size: 32),
+            // White card
+            Container(
+              margin: const EdgeInsets.only(top: avatarRadius),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(24),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              padding: const EdgeInsets.fromLTRB(20, 52, 20, 20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(
+                    'Frances Chloe Talaman',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      fontFamily: 'DMSerifText',
+                      color: Color(0xFFB8860B),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'BSSE - Software Engineering',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 13, color: Color.fromARGB(255, 70, 54, 2)),
+                  ),
+                  const SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      _finalStat(Icons.grid_on, '13', 'Posts'),
+                      _finalStat(Icons.people, '1,027', 'Followers'),
+                      _finalStat(Icons.person_add, '52', 'Following'),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFB8860B),
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                      ),
+                      child: const Text('Edit Profile'),
+                    ),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(width: 16),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'Frances Chloe',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            // Avatar overlapping the top edge of the card
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: Center(
+                child: CircleAvatar(
+                  radius: avatarRadius,
+                  backgroundColor: Colors.white,
+                  child: const CircleAvatar(
+                    radius: avatarRadius - 3,
+                    backgroundImage: AssetImage('assets/images/IMG_7905.PNG'),
+                  ),
                 ),
-                SizedBox(height: 4),
-                Text(
-                  'Software Engineering Student',
-                  style: TextStyle(fontSize: 14, color: const Color.fromARGB(212, 230, 207, 3)),
-                ),
-                SizedBox(height: 4),
-                Text(
-                  'franceschloe.talaman-23@cpu.edu.ph',
-                  style: TextStyle(fontSize: 14, color: const Color.fromARGB(212, 230, 207, 3)),
-                ),
-              ],
+              ),
             ),
           ],
         ),
       ),
     );
   }
+
+  Widget _finalStat(IconData icon, String value, String label) {
+  return Column(
+    children: [
+      CircleAvatar(
+        radius: 18,
+        backgroundColor: const Color(0xFFB8860B).withOpacity(0.15),
+        child: Icon(icon, color: const Color(0xFFB8860B), size: 18), // removed "const" before Icon
+      ),
+      const SizedBox(height: 6),
+      Text(value, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+      Text(label, style: const TextStyle(fontSize: 11, color: Colors.grey)),
+    ],
+  );
 }
-
-class StatsRow extends StatelessWidget {
-  const StatsRow({super.key});
-
-  Widget _statCard(String value, String label) {
-    return Expanded(
-      child: Card(
-        margin: const EdgeInsets.symmetric(horizontal: 4),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                value,
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ), // TextStyle
-              ), // Text
-              Text(
-                label,
-                style: const TextStyle(fontSize: 12),
-              ), // Text
-            ],
-          ), // Column
-        ), // Padding
-      ), // Card
-    ); // Expanded
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 320,
-      child: Row(
-        children: [
-          _statCard('13', 'Posts'),
-          _statCard('1,027', 'Followers'),
-          _statCard('52', 'Following'),
-        ],
-      ), // Row
-    ); // SizedBox
-  }
 }

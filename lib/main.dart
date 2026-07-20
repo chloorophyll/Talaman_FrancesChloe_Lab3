@@ -71,6 +71,16 @@ class FinalProfileScreen extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 13, color: Color.fromARGB(255, 70, 54, 2)),
                   ),
+                  const SizedBox(height: 2),
+                  const Text(
+                    'Per aspera ad astra',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.grey,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
                   const SizedBox(height: 20),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,

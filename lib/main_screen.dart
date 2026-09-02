@@ -40,7 +40,7 @@ class _MainScreenState extends State<MainScreen> {
           BottomNavigationBarItem(icon: Icon(Icons.grid_view), label: 'Categories'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
-      ), // BottomNavigationBar
-    ); // Scaffold
+      ), 
+    ); 
   }
 }

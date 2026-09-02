@@ -35,12 +35,12 @@ class CategoryScreen extends StatelessWidget {
                   category,
                   style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
-                ), // Text
-              ), // Center
-            ), // Card
-          ); // InkWell
+                ),
+              ),
+            ),
+          ); 
         },
-      ), // GridView.builder
-    ); // Scaffold
+      ),
+    );
   }
 }

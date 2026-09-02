@@ -15,8 +15,8 @@ class ProfileScreen extends StatelessWidget {
             SizedBox(height: 12),
             Text('Frances Chloe'),
           ],
-        ), // Column
-      ), // Center
-    ); // Scaffold
+        ),
+      ), 
+    ); 
   }
 }

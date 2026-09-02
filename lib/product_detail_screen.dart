@@ -22,8 +22,8 @@ class ProductDetailScreen extends StatelessWidget {
             const SizedBox(height: 12),
             Text('₱${product.price.toStringAsFixed(2)}', style: const TextStyle(fontSize: 20)),
           ],
-        ), // Column
-      ), // Padding
-    ); // Scaffold
+        ),
+      ),
+    ); 
   }
 }

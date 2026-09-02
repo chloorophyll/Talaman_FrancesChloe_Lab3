@@ -24,9 +24,9 @@ class HomeScreen extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => ProductDetailScreen(product: product)),
               );
             },
-          ); // ListTile
+          );
         },
-      ), // ListView.builder
-    ); // Scaffold
+      ),
+    );
   }
 }

@@ -15,7 +15,7 @@ class MiniStore extends StatelessWidget {
         useMaterial3: true,
         appBarTheme: const AppBarTheme(
           backgroundColor: Colors.yellow,
-          foregroundColor: Colors.black, // so title text/icons stay readable
+          foregroundColor: Colors.black, 
         ),
       ),
       home: MainScreen(),

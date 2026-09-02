@@ -22,8 +22,3 @@ class MiniStore extends StatelessWidget {
     );
   }
 }
-
-const scores = [55, 62, 70, 45, 90, 58, 76];
-
-const bonus = scores
-.filter(s=> s )
